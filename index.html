@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="GHOGHUS CONCEPT - Event planning, luxury decoration and unforgettable celebrations in Port Harcourt.">
+<title>GHOGHUS CONCEPT | Luxury Events</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --gold: #c6a15b;
+  --dark: #151410;
+  --cream: #f8f5ee;
+  --white: #fff;
+  --muted: #bcb7ac;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--dark);
+  line-height: 1.7;
+}
+a { text-decoration: none; color: inherit; }
+button { font: inherit; cursor: pointer; }
+
+header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  padding: 22px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  border-bottom: 1px solid #ffffff30;
+}
+.logo {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+nav { display: flex; gap: 28px; align-items: center; }
+nav a { font-size: 13px; }
+nav a:hover { color: var(--gold); }
+.nav-btn {
+  border: 1px solid var(--gold);
+  padding: 10px 18px;
+  color: var(--gold);
+}
+.menu {
+  display: none;
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 27px;
+}
+
+.hero {
+  min-height: 720px;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 130px 10% 80px;
+  color: white;
+  background:
+    linear-gradient(90deg, #100f0de8 0%, #100f0d90 55%, #100f0d40),
+    url('https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=1800') center/cover;
+}
+.hero-content { max-width: 680px; }
+.eyebrow {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 12px;
+  font-weight: bold;
+}
+h1, h2, h3 {
+  font-family: 'Playfair Display', serif;
+  line-height: 1.2;
+}
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  margin: 25px 0;
+}
+.hero p { color: #e2ded5; max-width: 510px; }
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #17140f;
+  padding: 15px 27px;
+  margin-top: 30px;
+  font-weight: bold;
+  border: 1px solid var(--gold);
+  transition: .3s;
+}
+.btn:hover { background: transparent; color: var(--gold); }
+.btn-outline {
+  background: transparent;
+  color: var(--gold);
+  margin-left: 10px;
+}
+
+section { padding: 100px 8%; }
+.section-heading { text-align: center; margin-bottom: 50px; }
+.section-heading h2 { font-size: clamp(32px, 5vw, 45px); margin: 12px 0; }
+.section-heading p { color: #777; max-width: 580px; margin: auto; }
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: center;
+}
+.about-img {
+  width: 100%;
+  height: 470px;
+  object-fit: cover;
+}
+.about-copy h2 { font-size: 42px; margin: 15px 0 22px; }
+.about-copy p { color: #68645c; margin-bottom: 15px; }
+
+.services { background: var(--dark); color: white; }
+.services .section-heading p { color: var(--muted); }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.service-card {
+  border: 1px solid #ffffff25;
+  padding: 32px 25px;
+  transition: .3s;
+}
+.service-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-6px);
+}
+.service-icon { font-size: 32px; color: var(--gold); }
+.service-card h3 { color: var(--gold); font-size: 23px; margin: 17px 0 10px; }
+.service-card p { color: var(--muted); font-size: 14px; }
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.gallery-grid img {
+  width: 100%;
+  height: 290px;
+  object-fit: cover;
+  transition: .4s;
+}
+.gallery-grid img:hover { transform: scale(1.025); }
+
+.packages { background: #eee9df; }
+.package-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.package-card {
+  background: white;
+  padding: 38px 28px;
+  text-align: center;
+  border-top: 3px solid var(--gold);
+}
+.package-card h3 { font-size: 25px; margin-bottom: 15px; }
+.package-card p { color: #777; font-size: 14px; }
+.package-card .btn { font-size: 13px; }
+
+.contact {
+  background: var(--dark);
+  color: white;
+  text-align: center;
+}
+.contact .section-heading p { color: var(--muted); }
+.contact-box {
+  max-width: 650px;
+  margin: auto;
+  border: 1px solid #ffffff30;
+  padding: 40px;
+}
+.contact-box input, .contact-box textarea {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 13px 0;
+  border: 1px solid #ffffff35;
+  background: #ffffff0d;
+  color: white;
+  font: inherit;
+}
+.contact-box textarea { min-height: 120px; resize: vertical; }
+.contact-box input:focus, .contact-box textarea:focus {
+  outline: 1px solid var(--gold);
+}
+.contact-box button { width: 100%; }
+
+footer {
+  background: #0d0c0a;
+  color: var(--muted);
+  text-align: center;
+  padding: 28px 15px;
+  font-size: 13px;
+}
+footer span { color: var(--gold); }
+
+@media(max-width: 800px) {
+  header { padding: 18px 6%; }
+  .menu { display: block; }
+  nav {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    padding: 25px;
+    background: var(--dark);
+    flex-direction: column;
+  }
+  nav.active { display: flex; }
+  .hero { min-height: 650px; }
+  .about-grid { grid-template-columns: 1fr; gap: 30px; }
+  .service-grid, .package-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .gallery-grid img { height: 200px; }
+  section { padding: 75px 6%; }
+}
+@media(max-width: 420px) {
+  .gallery-grid { grid-template-columns: 1fr; }
+  .btn-outline { margin-left: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="#home" class="logo">GHOGHUS.</a>
+  <button class="menu" aria-label="Toggle navigation" onclick="toggleMenu()">☰</button>
+  <nav id="nav">
+    <a href="#home" onclick="closeMenu()">Home</a>
+    <a href="#about" onclick="closeMenu()">About</a>
+    <a href="#services" onclick="closeMenu()">Services</a>
+    <a href="#gallery" onclick="closeMenu()">Gallery</a>
+    <a href="#packages" onclick="closeMenu()">Packages</a>
+    <a href="#contact" class="nav-btn" onclick="closeMenu()">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">EVENTS • DECOR • EXPERIENCES</div>
+    <h1>Creating Moments That Last Forever.</h1>
+    <p>Beautiful celebrations deserve extraordinary details. Let us help transform your special occasions into unforgettable experiences.</p>
+    <a href="#contact" class="btn">Plan Your Event</a>
+    <a href="#gallery" class="btn btn-outline">Explore Gallery</a>
+  </div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <img class="about-img"
+      src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=1000"
+      alt="Elegant event table decoration">
+    <div class="about-copy">
+      <div class="eyebrow">WHO WE ARE</div>
+      <h2>Every Detail Matters.</h2>
+      <p>At GHOGHUS CONCEPT, we believe every celebration deserves thoughtful planning and beautiful presentation.</p>
+      <p>From intimate gatherings to grand celebrations, our goal is to help bring your vision to life.</p>
+      <p>We focus on creativity, attention to detail and memorable experiences.</p>
+      <a href="#contact" class="btn">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="section-heading">
+    <div class="eyebrow">WHAT WE DO</div>
+    <h2>Our Services</h2>
+    <p>Thoughtful event experiences, designed around your special moments.</p>
+  </div>
+  <div class="service-grid">
+    <div class="service-card">
+      <div class="service-icon">✧</div>
+      <h3>Event Planning</h3>
+      <p>Careful event coordination and planning to bring your ideas together.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <h3>Event Decoration</h3>
+      <p>Beautiful event styling, creative backdrops and elegant decorations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✦</div>
+      <h3>Event Rentals</h3>
+      <p>Event rental options to help create the atmosphere you envision.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">♡</div>
+      <h3>Wedding Events</h3>
+      <p>Thoughtful styling for memorable wedding celebrations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">✧</div>
+      <h3>Birthday Parties</h3>
+      <p>Creative birthday setups for celebrations of every kind.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◇</div>
+      <h3>Corporate Events</h3>
+      <p>Professional event presentation for business occasions.</p>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="section-heading">
+    <div class="eyebrow">OUR INSPIRATION</div>
+    <h2>Event Gallery</h2>
+    <p>A glimpse of the beautiful celebrations we can help you create.</p>
+  </div>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?w=800" alt="Elegant wedding reception">
+    <img src="https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?w=800" alt="Luxury table setting">
+    <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=800" alt="Celebration venue">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=800" alt="Event dining arrangement">
+    <img src="https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?w=800" alt="Wedding floral decoration">
+    <img src="https://images.unsplash.com/photo-1507504031003-b417219a0fde?w=800" alt="Elegant event setup">
+  </div>
+</section>
+
+<section class="packages" id="packages">
+  <div class="section-heading">
+    <div class="eyebrow">MAKE IT SPECIAL</div>
+    <h2>Our Event Packages</h2>
+    <p>Choose a starting point and tell us about your celebration. Final quotes are based on your requirements.</p>
+  </div>
+  <div class="package-grid">
+    <div class="package-card">
+      <h3>Essential</h3>
+      <p>For intimate and simple celebrations.</p>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+    <div class="package-card">
+      <h3>Premium</h3>
+      <p>For beautifully styled and memorable events.</p>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+    <div class="package-card">
+      <h3>Luxury</h3>
+      <p>For grand celebrations with special details.</p>
+      <a href="#contact" class="btn">Enquire Now</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <div class="eyebrow">LET'S CREATE SOMETHING BEAUTIFUL</div>
+    <h2>Plan Your Next Event</h2>
+    <p>Tell us what you have in mind. Let's start planning your celebration.</p>
+  </div>
+  <form class="contact-box" onsubmit="sendEnquiry(event)">
+    <label for="name">Your name</label>
+    <input id="name" type="text" placeholder="Your full name" required>
+    <label for="email">Email address</label>
+    <input id="email" type="email" placeholder="Your email" required>
+    <label for="event">Type of event</label>
+    <input id="event" type="text" placeholder="Wedding, birthday, corporate..." required>
+    <label for="message">Tell us about your event</label>
+    <textarea id="message" placeholder="Describe your event..." required></textarea>
+    <button class="btn" type="submit">Send Enquiry</button>
+    <p id="form-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <div class="logo">GHOGHUS CONCEPT</div>
+  <p>Creating beautiful moments, one celebration at a time.</p>
+  <p>Port Harcourt, Nigeria</p>
+  <p>© 2026 <span>GHOGHUS CONCEPT</span>. Demo website.</p>
+  <p>Concept website created for presentation purposes.</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('nav').classList.toggle('active');
+}
+function closeMenu() {
+  document.getElementById('nav').classList.remove('active');
+}
+function sendEnquiry(event) {
+  event.preventDefault();
+  document.getElementById('form-message').textContent =
+    'Thank you! This is a demo form. Contact details and message delivery will be connected for the final website.';
+}
+</script>
+
+</body>
+</html>
